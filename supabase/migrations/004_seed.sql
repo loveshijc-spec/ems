@@ -203,26 +203,26 @@ begin
   -- ===== 审批类型（code 为主键） =====
   insert into approval_types (company_id, code, name, icon, form_schema, node_template, active, sort) values
     (v_company, 'leave', '请假申请', '🌴',
-     $$[{"key":"leave_type","label":"请假类型","type":"select","required":true,"options":[{"label":"事假","value":"事假"},{"label":"病假","value":"病假"},{"label":"年假","value":"年假"},{"label":"调休","value":"调休"},{"label":"其他","value":"其他"}]},{"key":"start_at","label":"开始时间","type":"datetime","required":true},{"key":"end_at","label":"结束时间","type":"datetime","required":true},{"key":"duration_days","label":"时长(天)","type":"number","required":true},{"key":"reason","label":"事由","type":"textarea","required":true}]$$::jsonb,
-     $$[{"name":"直属主管审批","sign":"any","assignee":{"type":"manager"}}]$$::jsonb, true, 1),
+     $j$[{"key":"leave_type","label":"请假类型","type":"select","required":true,"options":[{"label":"事假","value":"事假"},{"label":"病假","value":"病假"},{"label":"年假","value":"年假"},{"label":"调休","value":"调休"},{"label":"其他","value":"其他"}]},{"key":"start_at","label":"开始时间","type":"datetime","required":true},{"key":"end_at","label":"结束时间","type":"datetime","required":true},{"key":"duration_days","label":"时长(天)","type":"number","required":true},{"key":"reason","label":"事由","type":"textarea","required":true}]$j$::jsonb,
+     $j$[{"name":"直属主管审批","sign":"any","assignee":{"type":"manager"}}]$j$::jsonb, true, 1),
     (v_company, 'overtime', '加班申请', '🌙',
-     $$[{"key":"start_at","label":"开始时间","type":"datetime","required":true},{"key":"end_at","label":"结束时间","type":"datetime","required":true},{"key":"hours","label":"加班时长(小时)","type":"number","required":true},{"key":"reason","label":"事由","type":"textarea","required":true}]$$::jsonb,
-     $$[{"name":"直属主管审批","sign":"any","assignee":{"type":"manager"}}]$$::jsonb, true, 2),
+     $j$[{"key":"start_at","label":"开始时间","type":"datetime","required":true},{"key":"end_at","label":"结束时间","type":"datetime","required":true},{"key":"hours","label":"加班时长(小时)","type":"number","required":true},{"key":"reason","label":"事由","type":"textarea","required":true}]$j$::jsonb,
+     $j$[{"name":"直属主管审批","sign":"any","assignee":{"type":"manager"}}]$j$::jsonb, true, 2),
     (v_company, 'expense', '费用报销', '💰',
-     $$[{"key":"category","label":"费用类别","type":"select","required":true,"options":[{"label":"差旅费","value":"差旅费"},{"label":"交通费","value":"交通费"},{"label":"餐饮费","value":"餐饮费"},{"label":"办公用品","value":"办公用品"},{"label":"其他","value":"其他"}]},{"key":"amount","label":"金额(元)","type":"number","required":true},{"key":"occurred_at","label":"发生日期","type":"date","required":true},{"key":"reason","label":"事由","type":"textarea","required":true}]$$::jsonb,
-     $$[{"name":"直属主管审批","sign":"any","assignee":{"type":"manager"}},{"name":"公司管理员审批","sign":"any","assignee":{"type":"role","value":"company_admin"}}]$$::jsonb, true, 3),
+     $j$[{"key":"category","label":"费用类别","type":"select","required":true,"options":[{"label":"差旅费","value":"差旅费"},{"label":"交通费","value":"交通费"},{"label":"餐饮费","value":"餐饮费"},{"label":"办公用品","value":"办公用品"},{"label":"其他","value":"其他"}]},{"key":"amount","label":"金额(元)","type":"number","required":true},{"key":"occurred_at","label":"发生日期","type":"date","required":true},{"key":"reason","label":"事由","type":"textarea","required":true}]$j$::jsonb,
+     $j$[{"name":"直属主管审批","sign":"any","assignee":{"type":"manager"}},{"name":"公司管理员审批","sign":"any","assignee":{"type":"role","value":"company_admin"}}]$j$::jsonb, true, 3),
     (v_company, 'purchase', '采购申请', '🛒',
-     $$[{"key":"item","label":"采购物品","type":"text","required":true},{"key":"spec","label":"规格说明","type":"text"},{"key":"qty","label":"数量","type":"number","required":true},{"key":"budget","label":"预算(元)","type":"number","required":true},{"key":"reason","label":"采购原因","type":"textarea","required":true}]$$::jsonb,
-     $$[{"name":"直属主管审批","sign":"any","assignee":{"type":"manager"}},{"name":"公司管理员审批","sign":"any","assignee":{"type":"role","value":"company_admin"}}]$$::jsonb, true, 4),
+     $j$[{"key":"item","label":"采购物品","type":"text","required":true},{"key":"spec","label":"规格说明","type":"text"},{"key":"qty","label":"数量","type":"number","required":true},{"key":"budget","label":"预算(元)","type":"number","required":true},{"key":"reason","label":"采购原因","type":"textarea","required":true}]$j$::jsonb,
+     $j$[{"name":"直属主管审批","sign":"any","assignee":{"type":"manager"}},{"name":"公司管理员审批","sign":"any","assignee":{"type":"role","value":"company_admin"}}]$j$::jsonb, true, 4),
     (v_company, 'attendance_adjustment', '考勤补卡', '⏰',
-     $$[{"key":"work_date","label":"补卡日期","type":"date","required":true},{"key":"check_type","label":"补卡类型","type":"select","required":true,"options":[{"label":"上班卡","value":"check_in"},{"label":"下班卡","value":"check_out"}]},{"key":"time","label":"实际时间","type":"datetime","required":true},{"key":"reason","label":"原因","type":"textarea","required":true}]$$::jsonb,
-     $$[{"name":"直属主管审批","sign":"any","assignee":{"type":"manager"}}]$$::jsonb, true, 5),
+     $j$[{"key":"work_date","label":"补卡日期","type":"date","required":true},{"key":"check_type","label":"补卡类型","type":"select","required":true,"options":[{"label":"上班卡","value":"check_in"},{"label":"下班卡","value":"check_out"}]},{"key":"time","label":"实际时间","type":"datetime","required":true},{"key":"reason","label":"原因","type":"textarea","required":true}]$j$::jsonb,
+     $j$[{"name":"直属主管审批","sign":"any","assignee":{"type":"manager"}}]$j$::jsonb, true, 5),
     (v_company, 'asset_scrap', '资产报废', '🗑️',
-     $$[{"key":"asset_id","label":"选择资产","type":"asset","required":true},{"key":"reason","label":"报废原因","type":"textarea","required":true}]$$::jsonb,
-     $$[{"name":"公司管理员审批","sign":"any","assignee":{"type":"role","value":"company_admin"}}]$$::jsonb, true, 6),
+     $j$[{"key":"asset_id","label":"选择资产","type":"asset","required":true},{"key":"reason","label":"报废原因","type":"textarea","required":true}]$j$::jsonb,
+     $j$[{"name":"公司管理员审批","sign":"any","assignee":{"type":"role","value":"company_admin"}}]$j$::jsonb, true, 6),
     (v_company, 'offer', 'Offer审批', '📝',
-     $$[{"key":"candidate_name","label":"候选人","type":"text","required":true},{"key":"position","label":"入职岗位","type":"text","required":true},{"key":"salary_monthly","label":"月薪(元)","type":"number","required":true},{"key":"start_date","label":"预计入职","type":"date","required":true},{"key":"dept","label":"入职部门","type":"select","required":true,"options":[{"label":"销售部","value":"销售部"},{"label":"研发部","value":"研发部"},{"label":"财务部","value":"财务部"},{"label":"人事行政部","value":"人事行政部"}]}]$$::jsonb,
-     $$[{"name":"部门负责人审批","sign":"any","assignee":{"type":"dept_leader"}},{"name":"公司管理员审批","sign":"any","assignee":{"type":"role","value":"company_admin"}}]$$::jsonb, true, 7);
+     $j$[{"key":"candidate_name","label":"候选人","type":"text","required":true},{"key":"position","label":"入职岗位","type":"text","required":true},{"key":"salary_monthly","label":"月薪(元)","type":"number","required":true},{"key":"start_date","label":"预计入职","type":"date","required":true},{"key":"dept","label":"入职部门","type":"select","required":true,"options":[{"label":"销售部","value":"销售部"},{"label":"研发部","value":"研发部"},{"label":"财务部","value":"财务部"},{"label":"人事行政部","value":"人事行政部"}]}]$j$::jsonb,
+     $j$[{"name":"部门负责人审批","sign":"any","assignee":{"type":"dept_leader"}},{"name":"公司管理员审批","sign":"any","assignee":{"type":"role","value":"company_admin"}}]$j$::jsonb, true, 7);
 
   -- ===== 历史考勤（近9个工作日） =====
   for v_i in 1..9 loop
