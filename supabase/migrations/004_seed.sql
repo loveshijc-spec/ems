@@ -119,17 +119,17 @@ begin
   end loop;
 
   insert into profiles (id, company_id, email, full_name, phone, dept_id, position_id, manager_id, hired_at, is_active)
-  select r.id, v_company, r.email, r.full_name, r.phone, o.id, p.id, r.mgr_id, r.hired, true
-  from tmp_users r
-  join org_units o on o.company_id = v_company and o.name = r.dept_name
-  join positions p on p.company_id = v_company and p.name = r.pos_name
+  select u.id, v_company, u.email, u.full_name, u.phone, o.id, p.id, u.mgr_id, u.hired, true
+  from tmp_users u
+  join org_units o on o.company_id = v_company and o.name = u.dept_name
+  join positions p on p.company_id = v_company and p.name = u.pos_name
   on conflict (id) do nothing;
 
   insert into employments (company_id, user_id, dept_id, position_id, start_date)
-  select v_company, r.id, o.id, p.id, r.hired
-  from tmp_users r
-  join org_units o on o.company_id = v_company and o.name = r.dept_name
-  join positions p on p.company_id = v_company and p.name = r.pos_name;
+  select v_company, u.id, o.id, p.id, u.hired
+  from tmp_users u
+  join org_units o on o.company_id = v_company and o.name = u.dept_name
+  join positions p on p.company_id = v_company and p.name = u.pos_name;
 
   insert into user_roles (company_id, user_id, role_code, scope, dept_id) values
     (v_company, u_admin, 'super_admin', 'all', null),
