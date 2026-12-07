@@ -864,3 +864,30 @@ begin
   end if;
   return 0;
 end $$;
+
+-- ===== v5 兼容列（004 seed 所需，幂等重复执行安全）=====
+alter table companies add column if not exists short_name text;
+alter table companies add column if not exists status text default 'active';
+alter table org_units add column if not exists sort integer;
+alter table positions add column if not exists level integer;
+alter table permissions add column if not exists sort integer;
+alter table dict_items add column if not exists sort integer;
+alter table salary_items add column if not exists taxable boolean default true;
+alter table salary_items add column if not exists active boolean default true;
+alter table tax_brackets add column if not exists level integer;
+alter table tax_brackets add column if not exists note text;
+alter table shift_types add column if not exists start_time time;
+alter table shift_types add column if not exists end_time time;
+alter table shift_types add column if not exists grace_minutes integer;
+alter table attendance_groups add column if not exists workdays integer[];
+alter table approval_types add column if not exists sort integer;
+alter table jobs add column if not exists headcount integer;
+alter table supplies add column if not exists stock integer;
+alter table supplies add column if not exists alert_stock integer;
+alter table supply_records add column if not exists qty integer;
+alter table meeting_rooms add column if not exists capacity integer;
+alter table kb_categories add column if not exists sort integer;
+alter table kb_articles add column if not exists current_version integer;
+alter table kb_versions add column if not exists version integer;
+alter table approval_requests add column if not exists current_node integer;
+alter table approval_nodes add column if not exists idx integer;
