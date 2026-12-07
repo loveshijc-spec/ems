@@ -610,7 +610,7 @@ end $$;
 
 create or replace function fn_asset_return(p_asset uuid, p_note text default null, p_ip text default null) returns void
 language plpgsql security definer set search_path = public as $$
-declare v asset;
+declare v assets;
 begin
   select * into v from assets where id = p_asset for update;
   if not found then raise exception '资产不存在'; end if;
