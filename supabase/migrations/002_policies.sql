@@ -70,14 +70,14 @@ end $$;
 
 -- 本人权限点（含超管全量）
 create or replace function fn_my_perms(p_user uuid) returns setof text
-language sql stable security definer set search_path = public as $
+language sql stable security definer set search_path = public as $$
   select rp.perm_code from user_roles ur
   join role_permissions rp on rp.role_code = ur.role_code
   where ur.user_id = p_user
   union
   select p.code from permissions p
   where exists (select 1 from user_roles ur where ur.user_id = p_user and ur.role_code = 'super_admin')
-$;
+$$;
 
 -- 员工自助更新不可改组织字段
 create or replace function fn_guard_profile_self() returns trigger
