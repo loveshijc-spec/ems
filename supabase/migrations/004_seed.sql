@@ -194,7 +194,7 @@ begin
   insert into attendance_groups (id, company_id, name, shift_id, workdays) values
     ('24000000-0000-0000-0000-000000000001', v_company, '默认考勤组', '23000000-0000-0000-0000-000000000001', array[1,2,3,4,5]);
   insert into attendance_group_members (company_id, group_id, user_id)
-  select v_company, '24000000-0000-0000-0000-000000000001', r.id from tmp_users r;
+  select v_company, '24000000-0000-0000-0000-000000000001', t.id from tmp_users t;
 
   -- ===== 审批类型（code 为主键） =====
   insert into approval_types (company_id, code, name, icon, form_schema, node_template, active, sort) values
