@@ -169,14 +169,14 @@ begin
     (v_company,'medical','医疗保险',0.02,0.10,0,0,true),
     (v_company,'unemployment','失业保险',0.005,0.005,0,0,true),
     (v_company,'housing','住房公积金',0.07,0.07,0,0,true);
-  insert into tax_brackets (level, floor, ceiling, rate, quick_deduction, note) values
-    (1,0,36000,0.03,0,'年度累计不超过3.6万'),
-    (2,36000,144000,0.10,2520,null),
-    (3,144000,300000,0.20,16920,null),
-    (4,300000,420000,0.25,31920,null),
-    (5,420000,660000,0.30,52920,null),
-    (6,660000,960000,0.35,85920,null),
-    (7,960000,null,0.45,181920,null);
+  insert into tax_brackets (id, level, floor, ceiling, rate, quick_deduction, note) values
+    (1,1,0,36000,0.03,0,'年度累计不超过3.6万'),
+    (2,2,36000,144000,0.10,2520,null),
+    (3,3,144000,300000,0.20,16920,null),
+    (4,4,300000,420000,0.25,31920,null),
+    (5,5,420000,660000,0.30,52920,null),
+    (6,6,660000,960000,0.35,85920,null),
+    (7,7,960000,null,0.45,181920,null);
   insert into employee_salaries (company_id, user_id, item_code, amount, effective_from)
   select v_company, u, c, a, date '2025-01-01' from (values
     (u_admin,'base',30000::numeric),(u_admin,'transport',200),(u_admin,'meal',300),
