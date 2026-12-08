@@ -100,8 +100,8 @@ begin
     ('emp-fin@demo.ems',    u_ef,    '周晓棠', '13800000007', '财务部',   '财务专员', u_hr,        date '2024-04-08')
   ) t(email, id, full_name, phone, dept_name, pos_name, mgr_id, hired);
 
+  drop trigger if exists on_auth_user_created on auth.users;
   for r in select * from tmp_users loop
-    begin
       insert into auth.users (instance_id, id, aud, role, email, encrypted_password,
         email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
         confirmation_token, recovery_token, email_change_token_new, email_change)
@@ -113,9 +113,6 @@ begin
         identity_data, last_sign_in_at, created_at, updated_at, email)
       values (gen_random_uuid(), r.id, 'email', 'email', 'email',
         jsonb_build_object('sub', r.id::text, 'email', r.email), now(), now(), now(), r.email);
-    exception when others then
-      raise notice 'auth insert skipped for %: %（备用路线：后台 UI 建号）', r.email, sqlerrm;
-    end;
   end loop;
 
   insert into profiles (id, company_id, email, full_name, phone, dept_id, position_id, manager_id, hired_at, is_active)
