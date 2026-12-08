@@ -109,10 +109,9 @@ begin
         r.email, crypt(v_pwd, gen_salt('bf')), now(),
         '{"provider":"email","providers":["email"]}'::jsonb,
         jsonb_build_object('full_name', r.full_name), now(), now(), '', '', '', '');
-      insert into auth.identities (id, user_id, provider_id, provider_name, provider,
-        identity_data, last_sign_in_at, created_at, updated_at, email)
-      values (gen_random_uuid(), r.id, 'email', 'email', 'email',
-        jsonb_build_object('sub', r.id::text, 'email', r.email), now(), now(), now(), r.email);
+      insert into auth.identities (id, user_id, provider, identity_data, last_sign_in_at, created_at, updated_at, email)
+      values (gen_random_uuid(), r.id, 'email',
+        jsonb_build_object('sub', r.id::text, 'email', r.email, 'provider', 'email'), now(), now(), now(), r.email);
   end loop;
 
   insert into profiles (id, company_id, email, full_name, phone, dept_id, position_id, manager_id, hired_at, is_active)
