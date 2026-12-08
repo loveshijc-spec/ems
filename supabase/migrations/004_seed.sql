@@ -110,7 +110,7 @@ begin
         '{"provider":"email","providers":["email"]}'::jsonb,
         jsonb_build_object('full_name', r.full_name), now(), now(), '', '', '', '');
       insert into auth.identities (id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at)
-      values (gen_random_uuid(), r.id, 'email', 'email',
+      values (gen_random_uuid(), r.id, r.email, 'email',
         jsonb_build_object('sub', r.id::text, 'email', r.email, 'provider', 'email', 'provider_id', r.email), now(), now(), now());
   end loop;
 
